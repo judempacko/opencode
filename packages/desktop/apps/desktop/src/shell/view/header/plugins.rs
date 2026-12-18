@@ -269,7 +269,7 @@ fn details_button(s: &App, p: &Pal, info: &SessionInfo, scope: &str) -> Option<E
         crate::plugin_host::scope_epoch(crate::plugin_host::SurfaceScope::Header),
         rune::Tracked::untracked(&s.plugins).half("details").map(|h| h.epoch.get()),
     );
-    let mut key_owned = String::new();
+    let key_owned;
     let region_key = if scope.is_empty() {
         "details-trigger"
     } else {

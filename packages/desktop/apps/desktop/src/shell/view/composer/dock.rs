@@ -365,7 +365,15 @@ fn composer_body_hash(s: &App, p: &Pal, pending_stamp: u64, chrome_stamp: u64) -
     )
         .hash(&mut h);
     (
-        (is_session_route, busy, has_queued, s.queue_editing().is_some(), shell_mode, add_menu_open, held_height_bits),
+        (
+            is_session_route,
+            busy,
+            has_queued,
+            session_id.is_some_and(|id| super::queue_editing_for_session(s, id)),
+            shell_mode,
+            add_menu_open,
+            held_height_bits,
+        ),
         (
             *s.kernel.slots.untracked(&crate::attachments::SHIFT_HELD),
             *s.kernel.slots.untracked(&crate::attachments::ALT_HELD),
@@ -445,7 +453,7 @@ pub(in crate::shell::view) fn composer_dock_hash(
         .then(|| {
             session_id.and_then(|id| {
                 let rows = crate::queue::rows(s, id);
-                (!rows.is_empty()).then_some((id, rows.len(), s.busy(id)))
+                (!rows.is_empty()).then(|| (id, rows.len(), s.busy(id)))
             })
         })
         .flatten();
